@@ -121,11 +121,23 @@ header { width: 100%; max-width: 580px; padding: 34px 0 6px; text-align: center;
 .edit-hint { margin-top: 8px; font-size: .82rem; font-weight: 500; color: var(--muted); text-align: right; }
 
 .paste-notice {
-  display: none; align-items: flex-start; gap: 12px; margin-top: 16px; padding: 14px 16px;
-  background: var(--sun-soft); border: 1px solid var(--sun-line); border-radius: 16px;
-  font-size: .93rem; font-weight: 500; line-height: 1.5; color: var(--ink);
+  display: none; align-items: center; gap: 16px; margin-top: 16px; padding: 18px 20px;
+  background: #f1f7f2; border: 1px solid #dcebdf; border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(29, 29, 31, .06);
+  line-height: 1.35; color: var(--ink);
 }
-.paste-notice .paste-icon { font-size: 1.2rem; flex-shrink: 0; }
+.paste-notice .paste-icon {
+  position: relative; flex-shrink: 0; display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 50%; background: #e2efe5;
+}
+.paste-notice .paste-icon svg.clip { width: 24px; height: 28px; }
+.paste-notice .paste-icon .check {
+  position: absolute; right: 6px; bottom: 6px; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--ok); border: 2px solid #f1f7f2;
+}
+.paste-notice .paste-title { display: block; font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; }
+.paste-notice .paste-sub { display: block; margin-top: 4px; font-size: .95rem; font-weight: 400; color: #4b5563; }
+.paste-notice .paste-sub strong { font-weight: 700; }
 
 .btn-google {
   width: 100%; min-height: 56px; margin-top: 16px; padding: 14px 20px; border: none; border-radius: 99px; cursor: pointer;
@@ -186,8 +198,18 @@ header { width: 100%; max-width: 580px; padding: 34px 0 6px; text-align: center;
     <div class="generating-msg" id="generating-msg" style="display:none"><draft-logo variant="mark" idle spin></draft-logo><span>Putting your review together…</span></div>
     <div class="edit-hint" id="edit-hint" style="display:none">Tap the text above to edit</div>
     <div class="paste-notice" id="paste-notice">
-      <span class="paste-icon">📋</span>
-      <span>Your review is already copied.<br>Just go to <strong>Google Reviews</strong> and <strong>paste</strong> it in!</span>
+      <span class="paste-icon" aria-hidden="true">
+        <svg class="clip" viewBox="0 0 24 28" fill="none">
+          <rect x="2" y="4" width="20" height="23" rx="2.5" fill="#fff" stroke="#8a929c" stroke-width="2"/>
+          <rect x="8" y="1.5" width="8" height="5" rx="1.5" fill="#c3c9d0" stroke="#8a929c" stroke-width="1.5"/>
+          <path d="M6.5 11h11M6.5 15h11M6.5 19h8" stroke="#c3c9d0" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="check" viewBox="0 0 18 18" fill="none"><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>
+        <span class="paste-title">Your review is already copied.</span>
+        <span class="paste-sub">Just go to <strong>Google Reviews</strong> and <strong>paste</strong> it in!</span>
+      </span>
     </div>
     <button class="btn-google" id="btn-google" onclick="openGoogleReviews()" style="display:none">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
