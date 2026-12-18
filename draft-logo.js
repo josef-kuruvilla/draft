@@ -29,6 +29,10 @@
     '.intro .rise{animation:rise .95s cubic-bezier(.2,.9,.25,1.12) .28s both}',
     '.intro .star{animation:pop .6s cubic-bezier(.3,1.5,.5,1) 1.05s both}',
     '.intro .l{animation:letter .65s cubic-bezier(.2,.8,.2,1) calc(1.0s + var(--i) * .07s) both}',
+    /* spin: after the intro, the star spins in the sail (used while a review loads) */
+    '.intro.spin .star{animation:pop .6s cubic-bezier(.3,1.5,.5,1) 1.05s both,starspin 1.2s cubic-bezier(.45,.05,.55,.95) 1.7s infinite}',
+    '.spin:not(.intro) .star{animation:starspin 1.2s cubic-bezier(.45,.05,.55,.95) infinite}',
+    '@keyframes starspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}',
     /* idle: a boat resting on the water */
     '.idle .bob{animation:bob 4.4s ease-in-out var(--idle-delay,0s) infinite}',
     '.idle .sw1{animation:sway 5.2s ease-in-out var(--idle-delay,0s) infinite}',
@@ -69,6 +73,7 @@
       this.svg = this.shadowRoot.querySelector('svg');
       var intro = this.getAttribute('intro') !== 'false';
       var idle = this.hasAttribute('idle');
+      if (this.hasAttribute('spin')) this.svg.classList.add('spin');
       if (idle) {
         this.svg.classList.add('idle');
         if (intro) this.svg.style.setProperty('--idle-delay', '1.9s');

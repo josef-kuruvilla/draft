@@ -133,7 +133,8 @@ header { width: 100%; max-width: 580px; padding: 34px 0 6px; text-align: center;
   background: var(--blue); color: #fff; font-family: inherit; font-size: 1.05rem; font-weight: 600;
   transition: background .15s; touch-action: manipulation;
 }
-.btn-google:hover { background: var(--blue-hover); }
+.btn-google:hover:not(:disabled) { background: var(--blue-hover); }
+.btn-google:disabled { opacity: .35; cursor: not-allowed; }
 .btn-google.copied { background: var(--ok); }
 .btn-google svg { box-sizing: content-box; width: 18px; height: 18px; padding: 5px; background: #fff; border-radius: 50%; flex-shrink: 0; }
 
@@ -144,7 +145,8 @@ header { width: 100%; max-width: 580px; padding: 34px 0 6px; text-align: center;
 .btn-back-link:hover { text-decoration: underline; }
 
 .generating-msg { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 34px 0 30px; font-size: .98rem; font-weight: 500; color: var(--muted); background: var(--card); border-radius: 22px; }
-.generating-msg draft-logo { height: 54px; --draft-logo: var(--blue); }
+.generating-msg { min-height: 190px; justify-content: center; }
+.generating-msg draft-logo { height: 72px; --draft-logo: var(--blue); }
 
 .empty-state { padding: 52px 8px; text-align: center; }
 .empty-state .icon { margin-bottom: 12px; font-size: 2.2rem; }
@@ -181,7 +183,7 @@ header { width: 100%; max-width: 580px; padding: 34px 0 6px; text-align: center;
     <div class="question">Here's your draft — feel free to tweak it before posting.</div>
     <div class="draft-label"><span class="dot-pulse"></span> Written from your answers</div>
     <div class="draft-box" id="draft-box" contenteditable="false"></div>
-    <div class="generating-msg" id="generating-msg" style="display:none"><draft-logo variant="mark" idle intro="false"></draft-logo><span>Putting your review together…</span></div>
+    <div class="generating-msg" id="generating-msg" style="display:none"><draft-logo variant="mark" idle spin></draft-logo><span>Putting your review together…</span></div>
     <div class="edit-hint" id="edit-hint" style="display:none">Tap the text above to edit</div>
     <div class="paste-notice" id="paste-notice">
       <span class="paste-icon">📋</span>
@@ -410,9 +412,12 @@ function generateReview() {
   draftBox.contentEditable = 'false';
   draftBox.style.display = 'none';
   genMsg.style.display = 'flex';
-  btnGoogle.style.display = 'none';
+  // The rest of the page shows straight away; only the review box waits.
+  btnGoogle.style.display = 'flex';
+  btnGoogle.disabled = true;
   editHint.style.display = 'none';
-  document.getElementById('paste-notice').style.display = 'none';
+  document.getElementById('paste-notice').style.display = 'flex';
+  const gen = genMsg.querySelector('draft-logo'); if (gen && gen.play) gen.play(); // replay the logo intro each time
 
   setTimeout(() => {
     const text = buildReview();
@@ -421,9 +426,8 @@ function generateReview() {
     draftBox.textContent = text;
     draftBox.contentEditable = 'true';
     editHint.style.display = 'block';
-    document.getElementById('paste-notice').style.display = 'flex';
-    btnGoogle.style.display = 'flex';
-  }, 500);
+    btnGoogle.disabled = false;
+  }, 3000);
 }
 
 function backToForm() {
